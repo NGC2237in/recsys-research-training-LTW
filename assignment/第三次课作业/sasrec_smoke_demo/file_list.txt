@@ -1,0 +1,8 @@
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\data
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\file_list.txt
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\generate_smoke_data.py
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\README.md
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\sasrec_demo.py
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\tests
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\data\smoke_interactions.csv
+D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\tests\test_sasrec_demo.py

@@ -1,0 +1,1 @@
+{"epoch": 1, "train_loss": 1.385271430015564, "valid_hr": 0.234375, "valid_ndcg": 0.09224606255623088, "process_mib": null, "torch_allocated_mib": null, "torch_reserved_mib": null}

@@ -1,0 +1,16 @@
+test_cpu_end_to_end_writes_expected_artifacts (test_sasrec_demo.SASRecModelTests) ... 2026-07-16 23:49:45 | INFO | Environment: {"python": "3.10.20", "pytorch": "2.13.0+cpu", "pytorch_cuda_runtime": null, "cuda_available": false, "selected_device": "cpu"}
+2026-07-16 23:49:45 | INFO | Data: users=128, items=120, interactions=3072
+2026-07-16 23:49:45 | INFO | Model parameters: 4000
+2026-07-16 23:49:46 | INFO | Epoch 01 | loss=1.3795 | valid HR@10=0.1250 | valid NDCG@10=0.0549
+2026-07-16 23:49:46 | INFO | Best epoch 1 | test HR@10=0.1797 | test NDCG@10=0.0887
+2026-07-16 23:49:46 | INFO | Outputs: C:\Users\ÁºÍ¥çâ\AppData\Local\Temp\tmpmikvm8u1\outputs\run_20260716_234945
+ok
+test_one_cpu_update_has_finite_loss (test_sasrec_demo.SASRecModelTests) ... ok
+test_output_shapes_and_causal_mask (test_sasrec_demo.SASRecModelTests) ... ok
+test_generator_is_byte_deterministic (test_sasrec_demo.SmokeGeneratorTests) ... ok
+test_split_boundaries_and_negative_samples (test_sasrec_demo.SmokePipelineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.332s
+
+OK

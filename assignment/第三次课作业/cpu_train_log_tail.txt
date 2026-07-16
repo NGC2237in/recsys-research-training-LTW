@@ -1,0 +1,6 @@
+2026-07-16 23:58:52 | INFO | Environment: {"python": "3.10.20", "pytorch": "2.13.0+cpu", "pytorch_cuda_runtime": null, "cuda_available": false, "selected_device": "cpu"}
+2026-07-16 23:58:52 | INFO | Data: users=128, items=120, interactions=3072
+2026-07-16 23:58:52 | INFO | Model parameters: 59648
+2026-07-16 23:58:54 | INFO | Epoch 01 | loss=1.3853 | valid HR@10=0.2344 | valid NDCG@10=0.0922
+2026-07-16 23:58:54 | INFO | Best epoch 1 | test HR@10=0.2969 | test NDCG@10=0.1594
+2026-07-16 23:58:54 | INFO | Outputs: D:\noteapp\Ob_notes\recsys-research-training-LTW\assignment\第三次课作业\sasrec_smoke_demo\outputs\run_20260716_235852

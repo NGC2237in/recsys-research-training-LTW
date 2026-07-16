@@ -1,0 +1,20 @@
+{
+  "data_path": "D:\\noteapp\\Ob_notes\\recsys-research-training-LTW\\assignment\\第三次课作业\\sasrec_smoke_demo\\data\\smoke_interactions.csv",
+  "output_root": "D:\\noteapp\\Ob_notes\\recsys-research-training-LTW\\assignment\\第三次课作业\\sasrec_smoke_demo\\outputs",
+  "device": "cpu",
+  "epochs": 1,
+  "batch_size": 32,
+  "max_len": 20,
+  "hidden_size": 64,
+  "num_heads": 2,
+  "num_blocks": 2,
+  "dropout": 0.2,
+  "learning_rate": 0.001,
+  "seed": 20260714,
+  "top_k": 10,
+  "allocator_limit_mib": 700,
+  "gpu_budget_mib": 1024,
+  "check_only": false,
+  "resolved_device": "cpu",
+  "allocator_fraction": null
+}

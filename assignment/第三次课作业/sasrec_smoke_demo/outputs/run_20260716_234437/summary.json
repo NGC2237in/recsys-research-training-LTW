@@ -1,0 +1,33 @@
+{
+  "run_directory": "D:\\noteapp\\Ob_notes\\recsys-research-training-LTW\\assignment\\第三次课作业\\sasrec_smoke_demo\\outputs\\run_20260716_234437",
+  "data": {
+    "users": 128,
+    "items": 120,
+    "interactions": 3072
+  },
+  "model_parameters": 59648,
+  "best_epoch": 1,
+  "top_k": 10,
+  "validation": {
+    "hr": 0.234375,
+    "ndcg": 0.09224606255623088
+  },
+  "test": {
+    "hr": 0.296875,
+    "ndcg": 0.15937313305577686
+  },
+  "gpu_memory_budget_mib": 1024,
+  "gpu_memory": {
+    "peak_process_mib": null,
+    "peak_torch_allocated_mib": null,
+    "peak_torch_reserved_mib": null
+  },
+  "gpu_memory_within_budget": null,
+  "environment": {
+    "python": "3.10.20",
+    "pytorch": "2.13.0+cpu",
+    "pytorch_cuda_runtime": null,
+    "cuda_available": false,
+    "selected_device": "cpu"
+  }
+}
