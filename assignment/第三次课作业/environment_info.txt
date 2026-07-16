@@ -1,0 +1,5 @@
+Python 3.10.20
+pip 26.1.2 from D:\Anaconda3\envs\lesson03\lib\site-packages\pip (python 3.10)
+PyTorch: 2.13.0+cpu
+NumPy: 2.2.6
+CUDA available: False
