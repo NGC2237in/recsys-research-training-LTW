@@ -4,3 +4,5 @@
 .DS_Store
 Thumbs.db
 *.tmp
+.virtual_documents/
+**/.ipynb_checkpoints/
