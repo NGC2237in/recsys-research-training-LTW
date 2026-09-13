@@ -1,0 +1,227 @@
+(rpg) D:\RecDesign\RPG_KDD2025>python main.py --category=Beauty --sent_emb_model=sentence-transformers/sentence-t5-base --sent_emb_dim=768 --sent_emb_pca=128 --n_codebook=32 --train_batch_size=8 --eval_batch_size=8 --epochs=10 --patience=5 --lr=0.01 --temperature=0.03 --num_beams=20 --n_edges=200 --propagation_steps=3
+INFO:root:Device: cuda
+INFO:root:[DATASET] Amazon Reviews 2014 for category: Beauty
+INFO:root:[DATASET] Reviews have been processed...
+INFO:root:[DATASET] Metadata has been processed...
+INFO:root:[Dataset] AmazonReviews2014
+        Number of users: 22364
+        Number of items: 12102
+        Number of interactions: 198502
+        Average item sequence length: 8.875961366481846
+INFO:root:[TOKENIZER] Loading semantic IDs from cache/AmazonReviews2014\Beauty\processed\sentence-t5-base_OPQ32,IVF1,PQ32x8.sem_ids...
+Tokenizing train set: 100%|██████████████████████████████████████████████| 22363/22363 [00:55<00:00, 400.80 examples/s]
+Tokenizing val set: 100%|████████████████████████████████████████████████| 22363/22363 [00:54<00:00, 408.95 examples/s]
+Tokenizing test set: 100%|███████████████████████████████████████████████| 22363/22363 [00:57<00:00, 392.06 examples/s]
+INFO:root:RPG(
+  (gpt2): GPT2Model(
+    (wte): Embedding(8194, 448)
+    (wpe): Embedding(50, 448)
+    (drop): Dropout(p=0.5, inplace=False)
+    (h): ModuleList(
+      (0-1): 2 x GPT2Block(
+        (ln_1): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+        (attn): GPT2Attention(
+          (c_attn): Conv1D(nf=1344, nx=448)
+          (c_proj): Conv1D(nf=448, nx=448)
+          (attn_dropout): Dropout(p=0.5, inplace=False)
+          (resid_dropout): Dropout(p=0.0, inplace=False)
+        )
+        (ln_2): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+        (mlp): GPT2MLP(
+          (c_fc): Conv1D(nf=1024, nx=448)
+          (c_proj): Conv1D(nf=448, nx=1024)
+          (act): NewGELUActivation()
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+    )
+    (ln_f): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+  )
+  (pred_heads): Sequential(
+    (0): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (1): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (2): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (3): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (4): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (5): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (6): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (7): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (8): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (9): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (10): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (11): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (12): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (13): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (14): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (15): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (16): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (17): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (18): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (19): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (20): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (21): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (22): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (23): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (24): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (25): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (26): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (27): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (28): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (29): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (30): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (31): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+  )
+  (loss_fct): CrossEntropyLoss()
+)
+INFO:root:#Embedding parameters: 3670912
+#Non-embedding parameters: 9910912
+#Total trainable parameters: 13581824
+
+Training - [Epoch 1]: 100%|████████████████████████████████████████████████████████| 3219/3219 [10:01<00:00,  5.35it/s]
+INFO:root:[Epoch 1] Train Loss: 5.549969028189672
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [01:54<00:00, 24.40it/s]
+INFO:root:[Epoch 1] Val Results: OrderedDict([('ndcg@5', 0.003602060955017805), ('ndcg@10', 0.004697643686085939), ('recall@5', 0.0049635558389127254), ('recall@10', 0.00840674340724945), ('n_visited_items', 12101.0009765625)])
+INFO:root:[Epoch 1] Saved model checkpoint to ckpt/genrec_default-Sep-12-2026_22-19-c3e814.pth
+Training - [Epoch 2]: 100%|████████████████████████████████████████████████████████| 3219/3219 [05:46<00:00,  9.28it/s]
+INFO:root:[Epoch 2] Train Loss: 5.463065545282663
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [01:39<00:00, 28.17it/s]
+INFO:root:[Epoch 2] Val Results: OrderedDict([('ndcg@5', 0.0031651179306209087), ('ndcg@10', 0.004283183254301548), ('recall@5', 0.0052765728905797005), ('recall@10', 0.0087644774466753), ('n_visited_items', 12101.0009765625)])
+Training - [Epoch 3]: 100%|████████████████████████████████████████████████████████| 3219/3219 [06:18<00:00,  8.49it/s]
+INFO:root:[Epoch 3] Train Loss: 5.454086012187009
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [02:38<00:00, 17.67it/s]
+INFO:root:[Epoch 3] Val Results: OrderedDict([('ndcg@5', 0.0032924076076596975), ('ndcg@10', 0.004185080528259277), ('recall@5', 0.0045163887552917), ('recall@10', 0.007154675200581551), ('n_visited_items', 12101.0009765625)])
+Training - [Epoch 4]: 100%|████████████████████████████████████████████████████████| 3219/3219 [11:04<00:00,  4.85it/s]
+INFO:root:[Epoch 4] Train Loss: 5.4460676859239125
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [02:31<00:00, 18.47it/s]
+INFO:root:[Epoch 4] Val Results: OrderedDict([('ndcg@5', 0.002555608982220292), ('ndcg@10', 0.0033254351001232862), ('recall@5', 0.0037562043871730566), ('recall@10', 0.006260340567678213), ('n_visited_items', 12101.0009765625)])
+Training - [Epoch 5]: 100%|████████████████████████████████████████████████████████| 3219/3219 [08:06<00:00,  6.62it/s]
+INFO:root:[Epoch 5] Train Loss: 5.436720032320144
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [01:54<00:00, 24.48it/s]
+INFO:root:[Epoch 5] Val Results: OrderedDict([('ndcg@5', 0.0035371955018490553), ('ndcg@10', 0.004933441523462534), ('recall@5', 0.005992040503770113), ('recall@10', 0.0102848457172513), ('n_visited_items', 12101.0009765625)])
+INFO:root:[Epoch 5] Saved model checkpoint to ckpt/genrec_default-Sep-12-2026_22-19-c3e814.pth
+Training - [Epoch 6]: 100%|████████████████████████████████████████████████████████| 3219/3219 [07:41<00:00,  6.98it/s]
+INFO:root:[Epoch 6] Train Loss: 5.428829840008018
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [02:02<00:00, 22.88it/s]
+INFO:root:[Epoch 6] Val Results: OrderedDict([('ndcg@5', 0.0031293267384171486), ('ndcg@10', 0.00538941565901041), ('recall@5', 0.0055895899422466755), ('recall@10', 0.012654831632971764), ('n_visited_items', 12101.0009765625)])
+INFO:root:[Epoch 6] Saved model checkpoint to ckpt/genrec_default-Sep-12-2026_22-19-c3e814.pth
+Training - [Epoch 7]: 100%|████████████████████████████████████████████████████████| 3219/3219 [09:21<00:00,  5.73it/s]
+INFO:root:[Epoch 7] Train Loss: 5.4177989398296225
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [02:02<00:00, 22.89it/s]
+INFO:root:[Epoch 7] Val Results: OrderedDict([('ndcg@5', 0.004812107887119055), ('ndcg@10', 0.0053656212985515594), ('recall@5', 0.008093725889921188), ('recall@10', 0.009792961180210114), ('n_visited_items', 12101.0009765625)])
+Training - [Epoch 8]: 100%|████████████████████████████████████████████████████████| 3219/3219 [09:12<00:00,  5.82it/s]
+INFO:root:[Epoch 8] Train Loss: 5.410168449120997
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [01:56<00:00, 24.06it/s]
+INFO:root:[Epoch 8] Val Results: OrderedDict([('ndcg@5', 0.003346038516610861), ('ndcg@10', 0.003975062631070614), ('recall@5', 0.0045163887552917), ('recall@10', 0.006483924109488726), ('n_visited_items', 12101.0009765625)])
+Training - [Epoch 9]: 100%|████████████████████████████████████████████████████████| 3219/3219 [09:13<00:00,  5.82it/s]
+INFO:root:[Epoch 9] Train Loss: 5.404380769898485
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [01:55<00:00, 24.25it/s]
+INFO:root:[Epoch 9] Val Results: OrderedDict([('ndcg@5', 0.0049265543930232525), ('ndcg@10', 0.005726930685341358), ('recall@5', 0.007422975264489651), ('recall@10', 0.009882395155727863), ('n_visited_items', 12101.0009765625)])
+INFO:root:[Epoch 9] Saved model checkpoint to ckpt/genrec_default-Sep-12-2026_22-19-c3e814.pth
+Training - [Epoch 10]: 100%|███████████████████████████████████████████████████████| 3219/3219 [09:38<00:00,  5.57it/s]
+INFO:root:[Epoch 10] Train Loss: 5.401500263581479
+Eval - val: 100%|██████████████████████████████████████████████████████████████████| 2796/2796 [01:59<00:00, 23.32it/s]
+INFO:root:[Epoch 10] Val Results: OrderedDict([('ndcg@5', 0.0041909487918019295), ('ndcg@10', 0.005206118803471327), ('recall@5', 0.0063944910652935505), ('recall@10', 0.009479944594204426), ('n_visited_items', 12101.0009765625)])
+INFO:root:Best epoch: 9, Best val score: 0.005726930685341358
+D:\RecDesign\RPG_KDD2025\genrec\pipeline.py:111: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.model.load_state_dict(torch.load(self.trainer.saved_model_ckpt))
+INFO:root:Loaded best model checkpoint from ckpt/genrec_default-Sep-12-2026_22-19-c3e814.pth
+Eval - test:   0%|                                                                            | 0/2796 [00:00<?, ?it/s]INFO:root:Building item-item similarity matrix...
+INFO:root:Graph initialized.
+Eval - test: 100%|█████████████████████████████████████████████████████████████████| 2796/2796 [06:01<00:00,  7.74it/s]
+INFO:root:Test Results: OrderedDict([('ndcg@5', 0.002794694621115923), ('ndcg@10', 0.003290424821898341), ('recall@5', 0.004605822265148163), ('recall@10', 0.006126190535724163), ('n_visited_items', 4392.583984375)])
